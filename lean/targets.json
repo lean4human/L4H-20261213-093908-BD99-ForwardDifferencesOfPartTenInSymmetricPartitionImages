@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "cdfe5c4d51ac4ac52cbdf8f68b6853b9ce2559d0f6c8792a50fed5de38a715ad",
-      "source": {
-        "revision": "cabc1e6b6b3b34277f8588b37f33e7fddb01557d",
-        "path": "README.md",
-        "sha256": "85d4852dceea7f169fe523e48cbcb1eb8c7aa4760d28c633d49d5a32b5b48c42",
-        "authors": [
-          "Cristina Ballantine",
-          "George Beck",
-          "Mircea Merca",
-          "Bruce E. Sagan"
-        ],
-        "locator": "Section Five, Conjecture Eighteen, fifth displayed identity",
-        "prior_credit": "Cristina Ballantine, George Beck, Mircea Merca and Bruce E. Sagan posed the fifth identity in Conjecture Eighteen."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $n\\geq 0$ and every integer $k\\geq 2$, prove or disprove the identity\n\n$$\n\\Delta^{k-1}m_{10}\\bigl(\\operatorname{ImP}_k[n,n+1]\\bigr)\n= m_5\\bigl(\\mathcal{P}(n)\\bigr)+m_{10}\\bigl(\\mathcal{P}[n,n+1]\\bigr).\n$$",
@@ -38,7 +23,46 @@
           "title": "初等对称分拆像中部件十的总重数的向前差分",
           "value": "将这个等式形式化，可以明确刻画向前差分如何联系初等对称分拆像集合中的部件重数与普通分拆中的部件计数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Weight zero has exactly the empty partition. A degree larger than a partition length excludes it from the image. For lower endpoints zero through four all sampled part-ten image counts and both kinds of ordinary counts vanish. At lower endpoint five the right-hand side is positive.",
+        "correspondence": {
+          "conclusion": "For each fixed degree, take the indicated number of forward differences in the lower interval endpoint. The result equals the part-five count at that endpoint plus the part-ten counts there and at the next weight. Lean states this equality in the integers.",
+          "correspondence": "The partition enumeration enforces positivity, descending order and the exact weight. The image operation uses a set of product multisets. Integer sums at successive endpoints and the recursive next-minus-current difference implement the source operations.",
+          "definitions": "Partitions are sets of weakly decreasing positive-part lists at each weight. A symmetric image is a multiset of products over choices of distinct positions. Equal image partitions coalesce at each weight, and the disjoint interval adds the counts from its two weights.",
+          "hypotheses": "The paper quantifies over every nonnegative integer weight and every integer degree at least two. Lean uses natural numbers for the weight and degree and the sole degree condition is the lower bound of two.",
+          "reviewer": "site-review-a2T-SIcM2tGOLBEfOw3LFd631FhEA44SIt7Fp7fyThI",
+          "scope": "The frozen proposition covers the fifth displayed equality as a standalone conjectured identity. It carries the common weight and degree domain from the heading. The restriction concerning the prime parameter is attached to the sixth equality in the source.",
+          "source_statement": "The fifth displayed equality of Conjecture Eighteen in Section Five equates the iterated forward difference of part-ten image multiplicity on two consecutive weights with one ordinary part-five count and two ordinary part-ten counts."
+        },
+        "dependencies": "The target imports Mathlib for lists, finite sets, multisets and integer operations. It defines the partition, image, multiplicity and difference operations in the frozen file and assumes no injectivity or earlier conjectured equality.",
+        "domains": "Natural numbers represent the source weights and degrees. Products and occurrence counts are nonnegative integers, and their sums are cast to integers before subtraction.",
+        "evidence": {
+          "audit_sha256": "7ff18a42164ebe86d54a1c05f826e7f52613f821dfdfeea5fe17df6291f6d922",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5c96225851ab50c311fad59c27287c28c6a907a940437320519df430b767184e"
+        },
+        "nonvacuity": "Weight five and degree two satisfy the domain, and the partition with parts five and two at weight seven contributes an image part ten at the highest sampled weight. The right-hand side counts one part of size five at weight five.",
+        "preparer": "site-publication-cabc1e6b6b3b34277f8588b37f33e7fddb01557d",
+        "reviewer": "site-review-a2T-SIcM2tGOLBEfOw3LFd631FhEA44SIt7Fp7fyThI",
+        "source_sha256": "85d4852dceea7f169fe523e48cbcb1eb8c7aa4760d28c633d49d5a32b5b48c42",
+        "target_digest": "cdfe5c4d51ac4ac52cbdf8f68b6853b9ce2559d0f6c8792a50fed5de38a715ad"
+      },
+      "source": {
+        "authors": [
+          "Cristina Ballantine",
+          "George Beck",
+          "Mircea Merca",
+          "Bruce E. Sagan"
+        ],
+        "locator": "Section Five, Conjecture Eighteen, fifth displayed identity",
+        "path": "README.md",
+        "prior_credit": "Cristina Ballantine, George Beck, Mircea Merca and Bruce E. Sagan posed the fifth identity in Conjecture Eighteen.",
+        "revision": "cabc1e6b6b3b34277f8588b37f33e7fddb01557d",
+        "sha256": "85d4852dceea7f169fe523e48cbcb1eb8c7aa4760d28c633d49d5a32b5b48c42"
+      },
+      "state": "ready",
+      "target_digest": "cdfe5c4d51ac4ac52cbdf8f68b6853b9ce2559d0f6c8792a50fed5de38a715ad"
     }
   }
 }
