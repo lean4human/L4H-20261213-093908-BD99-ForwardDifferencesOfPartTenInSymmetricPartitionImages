@@ -9,5 +9,36 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-093908-BD99-ForwardDifferencesOfPartTenInSymmetricPartitionImages",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "cdfe5c4d51ac4ac52cbdf8f68b6853b9ce2559d0f6c8792a50fed5de38a715ad",
+      "source": {
+        "revision": "cabc1e6b6b3b34277f8588b37f33e7fddb01557d",
+        "path": "README.md",
+        "sha256": "85d4852dceea7f169fe523e48cbcb1eb8c7aa4760d28c633d49d5a32b5b48c42",
+        "authors": [
+          "Cristina Ballantine",
+          "George Beck",
+          "Mircea Merca",
+          "Bruce E. Sagan"
+        ],
+        "locator": "Section Five, Conjecture Eighteen, fifth displayed identity",
+        "prior_credit": "Cristina Ballantine, George Beck, Mircea Merca and Bruce E. Sagan posed the fifth identity in Conjecture Eighteen."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\geq 0$ and every integer $k\\geq 2$, prove or disprove the identity\n\n$$\n\\Delta^{k-1}m_{10}\\bigl(\\operatorname{ImP}_k[n,n+1]\\bigr)\n= m_5\\bigl(\\mathcal{P}(n)\\bigr)+m_{10}\\bigl(\\mathcal{P}[n,n+1]\\bigr).\n$$",
+          "title": "Forward differences of the multiplicity of part ten in elementary symmetric partition images",
+          "value": "Formalizing this identity makes precise how forward differences relate multiplicities in sets of elementary symmetric images to ordinary partition counts."
+        },
+        "zh": {
+          "statement": "证明或否证下述等式对所有整数 $n\\geq 0$ 和 $k\\geq 2$ 成立。\n\n$$\n\\Delta^{k-1}m_{10}\\bigl(\\operatorname{ImP}_k[n,n+1]\\bigr)\n= m_5\\bigl(\\mathcal{P}(n)\\bigr)+m_{10}\\bigl(\\mathcal{P}[n,n+1]\\bigr).\n$$",
+          "title": "初等对称分拆像中部件十的总重数的向前差分",
+          "value": "将这个等式形式化，可以明确刻画向前差分如何联系初等对称分拆像集合中的部件重数与普通分拆中的部件计数。"
+        }
+      }
+    }
+  }
 }
