@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\geq 0$ and every integer $k\\geq 2$, prove or disprove the identity\n\n$$\n\\Delta^{k-1}m_{10}\\bigl(\\operatorname{ImP}_k[n,n+1]\\bigr)\n= m_5\\bigl(\\mathcal{P}(n)\\bigr)+m_{10}\\bigl(\\mathcal{P}[n,n+1]\\bigr).\n$$",
+      "id": "quantified-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 2 ≤ k →\n    ballantineForwardDifference (k - 1)\n      (fun weight =>\n        ballantineImageMultiplicity 10 k weight +\n          ballantineImageMultiplicity 10 k (weight + 1)) n =\n      ballantinePartitionMultiplicity 5 n +\n        (ballantinePartitionMultiplicity 10 n + ballantinePartitionMultiplicity 10 (n + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A partition of $t$ is a weakly decreasing list of positive integers whose sum is $t$. Write $\\mathcal{P}(t)$ for the set of such partitions and $\\mathcal{P}_k(t)$ for those with at least $k$ parts. The empty partition is the unique partition of $0$.",
+      "id": "ordinary-partitions",
+      "lean_fragment": "def ballantinePartLists (bound : ℕ) : ℕ → Finset (List ℕ)\n  | 0 => {[]}\n  | length + 1 =>\n      (Finset.Icc 1 bound).biUnion fun part =>\n        (ballantinePartLists bound length).image (List.cons part)\n\n/-- The partitions of a weight, written as weakly decreasing lists. -/\ndef ballantinePartitions (weight : ℕ) : Finset (List ℕ) :=\n  ((Finset.range (weight + 1)).biUnion (ballantinePartLists weight)).filter\n    fun parts => parts.sum = weight ∧ List.Pairwise (fun a b => b ≤ a) parts",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\lambda\\in\\mathcal{P}_k(t)$, form the elementary symmetric partition $\\operatorname{pre}_k(\\lambda)$ by taking one product of parts for each choice of $k$ distinct positions in $\\lambda$ and sorting the products in weakly decreasing order. Equal products from different choices are retained as repeated parts. The image $\\operatorname{ImP}_k(t)=\\operatorname{pre}_k(\\mathcal{P}_k(t))$ is a set, so coincident image partitions of a given input weight are counted once.",
+      "id": "image-products-and-set",
+      "lean_fragment": "def ballantineSymmetricProducts : List ℕ → ℕ → Multiset ℕ\n  | [], degree => if degree = 0 then {1} else 0\n  | _ :: _, 0 => {1}\n  | part :: rest, degree + 1 =>\n      (ballantineSymmetricProducts rest degree).map (fun value => part * value) +\n        ballantineSymmetricProducts rest (degree + 1)\n\n/-- A finite set of image partitions. Each image partition is a multiset of parts. -/\ndef ballantineSymmetricImage (degree weight : ℕ) : Finset (Multiset ℕ) :=\n  ((ballantinePartitions weight).filter (fun parts => degree ≤ parts.length)).image\n    (fun parts => ballantineSymmetricProducts parts degree)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $i$, let $m_i(\\lambda)$ count parts equal to $i$ in $\\lambda$. For a finite collection $S$, put $m_i(S)=\\sum_{\\lambda\\in S}m_i(\\lambda)$. Define the interval collections by disjoint union.",
+      "id": "part-multiplicity",
+      "lean_fragment": "def ballantinePartitionMultiplicity (part weight : ℕ) : ℤ :=\n  Int.ofNat ((ballantinePartitions weight).sum (fun parts => List.count part parts))\n\ndef ballantineImageMultiplicity (part degree weight : ℕ) : ℤ :=\n  Int.ofNat\n    ((ballantineSymmetricImage degree weight).sum (fun parts => Multiset.count part parts))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\mathcal{P}[n,n+1]=\\biguplus_{t=n}^{n+1}\\mathcal{P}(t),\n\\qquad\n\\operatorname{ImP}_k[n,n+1]=\\biguplus_{t=n}^{n+1}\\operatorname{ImP}_k(t).\n$$\nAn image partition occurring at both input weights contributes once from each weight.",
+      "id": "inclusive-intervals",
+      "lean_fragment": "      (fun weight =>\n        ballantineImageMultiplicity 10 k weight +\n          ballantineImageMultiplicity 10 k (weight + 1)) n =\n      ballantinePartitionMultiplicity 5 n +\n        (ballantinePartitionMultiplicity 10 n + ballantinePartitionMultiplicity 10 (n + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a sequence $a$ indexed by nonnegative integers, the forward difference is $(\\Delta a)(n)=a(n+1)-a(n)$. The power $\\Delta^{k-1}$ means $k-1$ successive applications, with $k$ fixed and $a(n)=m_{10}(\\operatorname{ImP}_k[n,n+1])$.",
+      "id": "forward-difference",
+      "lean_fragment": "def ballantineForwardDifference : ℕ → (ℕ → ℤ) → ℕ → ℤ\n  | 0, values, n => values n\n  | order + 1, values, n =>\n      ballantineForwardDifference order values (n + 1) -\n        ballantineForwardDifference order values n\n\n/-- The fifth identity of Conjecture 18 in Elementary symmetric partitions. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 2 ≤ k →\n    ballantineForwardDifference (k - 1)\n      (fun weight =>\n        ballantineImageMultiplicity 10 k weight +\n          ballantineImageMultiplicity 10 k (weight + 1)) n =",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cabc1e6b6b3b34277f8588b37f33e7fddb01557d",
+  "reading": {
+    "en": {
+      "contribution": "This formalization records the fifth equality of Conjecture Eighteen for every nonnegative weight and every degree at least two. It counts distinct images at each weight and includes both endpoints of each interval.",
+      "credit": "Cristina Ballantine, George Beck, Mircea Merca and Bruce E. Sagan posed the fifth equality in Section Five of Elementary symmetric partitions.",
+      "motivation": "Counting part ten after taking elementary symmetric images gives a sequence for each degree. The conjecture uses forward differences to relate these sequences to ordinary partition multiplicities.",
+      "statement": "For every integer $n\\geq 0$ and every integer $k\\geq 2$, prove or disprove the identity\n\n$$\n\\Delta^{k-1}m_{10}\\bigl(\\operatorname{ImP}_k[n,n+1]\\bigr)\n= m_5\\bigl(\\mathcal{P}(n)\\bigr)+m_{10}\\bigl(\\mathcal{P}[n,n+1]\\bigr).\n$$",
+      "title": "Forward differences of the multiplicity of part ten in elementary symmetric partition images"
+    },
+    "zh": {
+      "contribution": "形式化目标覆盖猜想十八第五条等式，允许任意非负权重和至少为二的次数。同一权重下的像去重，相邻两个端点的计数都保留。",
+      "credit": "克里斯蒂娜·巴兰坦、乔治·贝克、米尔恰·梅尔恰和布鲁斯·E. 萨根在《初等对称分拆》第五节的猜想十八中提出了第五条等式。",
+      "motivation": "固定初等对称次数，按输入权重统计像分拆中部件十的总重数，可以得到一个数列。这个猜想用向前差分将这些数列与普通分拆的部件重数联系起来。",
+      "statement": "证明或否证下述等式对所有整数 $n\\geq 0$ 和 $k\\geq 2$ 成立。\n\n$$\n\\Delta^{k-1}m_{10}\\bigl(\\operatorname{ImP}_k[n,n+1]\\bigr)\n= m_5\\bigl(\\mathcal{P}(n)\\bigr)+m_{10}\\bigl(\\mathcal{P}[n,n+1]\\bigr).\n$$",
+      "title": "初等对称分拆像中部件十的总重数的向前差分"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-093908-BD99-ForwardDifferencesOfPartTenInSymmetricPartitionImages",
+  "review_scope": {
+    "boundary_cases": "Weight zero has exactly the empty partition. A degree larger than a partition length excludes it from the image. For lower endpoints zero through four all sampled part-ten image counts and both kinds of ordinary counts vanish. At lower endpoint five the right-hand side is positive.",
+    "correspondence": {
+      "conclusion": "For each fixed degree, take the indicated number of forward differences in the lower interval endpoint. The result equals the part-five count at that endpoint plus the part-ten counts there and at the next weight. Lean states this equality in the integers.",
+      "correspondence": "The partition enumeration enforces positivity, descending order and the exact weight. The image operation uses a set of product multisets. Integer sums at successive endpoints and the recursive next-minus-current difference implement the source operations.",
+      "definitions": "Partitions are sets of weakly decreasing positive-part lists at each weight. A symmetric image is a multiset of products over choices of distinct positions. Equal image partitions coalesce at each weight, and the disjoint interval adds the counts from its two weights.",
+      "hypotheses": "The paper quantifies over every nonnegative integer weight and every integer degree at least two. Lean uses natural numbers for the weight and degree and the sole degree condition is the lower bound of two.",
+      "reviewer": "site-review-a2T-SIcM2tGOLBEfOw3LFd631FhEA44SIt7Fp7fyThI",
+      "scope": "The frozen proposition covers the fifth displayed equality as a standalone conjectured identity. It carries the common weight and degree domain from the heading. The restriction concerning the prime parameter is attached to the sixth equality in the source.",
+      "source_statement": "The fifth displayed equality of Conjecture Eighteen in Section Five equates the iterated forward difference of part-ten image multiplicity on two consecutive weights with one ordinary part-five count and two ordinary part-ten counts."
+    },
+    "dependencies": "The target imports Mathlib for lists, finite sets, multisets and integer operations. It defines the partition, image, multiplicity and difference operations in the frozen file and assumes no injectivity or earlier conjectured equality.",
+    "domains": "Natural numbers represent the source weights and degrees. Products and occurrence counts are nonnegative integers, and their sums are cast to integers before subtraction.",
+    "nonvacuity": "Weight five and degree two satisfy the domain, and the partition with parts five and two at weight seven contributes an image part ten at the highest sampled weight. The right-hand side counts one part of size five at weight five.",
+    "preparer": "site-publication-cabc1e6b6b3b34277f8588b37f33e7fddb01557d",
+    "reviewer": "site-review-a2T-SIcM2tGOLBEfOw3LFd631FhEA44SIt7Fp7fyThI",
+    "source_sha256": "85d4852dceea7f169fe523e48cbcb1eb8c7aa4760d28c633d49d5a32b5b48c42",
+    "target_digest": "cdfe5c4d51ac4ac52cbdf8f68b6853b9ce2559d0f6c8792a50fed5de38a715ad"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Cristina Ballantine",
+      "George Beck",
+      "Mircea Merca",
+      "Bruce E. Sagan"
+    ],
+    "locator": "Section Five, Conjecture Eighteen, fifth displayed identity",
+    "path": "README.md",
+    "prior_credit": "Cristina Ballantine, George Beck, Mircea Merca and Bruce E. Sagan posed the fifth identity in Conjecture Eighteen.",
+    "revision": "cabc1e6b6b3b34277f8588b37f33e7fddb01557d",
+    "sha256": "85d4852dceea7f169fe523e48cbcb1eb8c7aa4760d28c633d49d5a32b5b48c42"
+  },
+  "source_digest": "85d4852dceea7f169fe523e48cbcb1eb8c7aa4760d28c633d49d5a32b5b48c42",
+  "sources": {
+    "README.md": {
+      "sha256": "85d4852dceea7f169fe523e48cbcb1eb8c7aa4760d28c633d49d5a32b5b48c42"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Lists of a given length with entries between one and the given bound. -/\ndef ballantinePartLists (bound : ℕ) : ℕ → Finset (List ℕ)\n  | 0 => {[]}\n  | length + 1 =>\n      (Finset.Icc 1 bound).biUnion fun part =>\n        (ballantinePartLists bound length).image (List.cons part)\n\n/-- The partitions of a weight, written as weakly decreasing lists. -/\ndef ballantinePartitions (weight : ℕ) : Finset (List ℕ) :=\n  ((Finset.range (weight + 1)).biUnion (ballantinePartLists weight)).filter\n    fun parts => parts.sum = weight ∧ List.Pairwise (fun a b => b ≤ a) parts\n\n/-- One product for each choice of distinct positions in the list. -/\ndef ballantineSymmetricProducts : List ℕ → ℕ → Multiset ℕ\n  | [], degree => if degree = 0 then {1} else 0\n  | _ :: _, 0 => {1}\n  | part :: rest, degree + 1 =>\n      (ballantineSymmetricProducts rest degree).map (fun value => part * value) +\n        ballantineSymmetricProducts rest (degree + 1)\n\n/-- A finite set of image partitions. Each image partition is a multiset of parts. -/\ndef ballantineSymmetricImage (degree weight : ℕ) : Finset (Multiset ℕ) :=\n  ((ballantinePartitions weight).filter (fun parts => degree ≤ parts.length)).image\n    (fun parts => ballantineSymmetricProducts parts degree)\n\ndef ballantinePartitionMultiplicity (part weight : ℕ) : ℤ :=\n  Int.ofNat ((ballantinePartitions weight).sum (fun parts => List.count part parts))\n\ndef ballantineImageMultiplicity (part degree weight : ℕ) : ℤ :=\n  Int.ofNat\n    ((ballantineSymmetricImage degree weight).sum (fun parts => Multiset.count part parts))\n\ndef ballantineForwardDifference : ℕ → (ℕ → ℤ) → ℕ → ℤ\n  | 0, values, n => values n\n  | order + 1, values, n =>\n      ballantineForwardDifference order values (n + 1) -\n        ballantineForwardDifference order values n\n\n/-- The fifth identity of Conjecture 18 in Elementary symmetric partitions. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 2 ≤ k →\n    ballantineForwardDifference (k - 1)\n      (fun weight =>\n        ballantineImageMultiplicity 10 k weight +\n          ballantineImageMultiplicity 10 k (weight + 1)) n =\n      ballantinePartitionMultiplicity 5 n +\n        (ballantinePartitionMultiplicity 10 n + ballantinePartitionMultiplicity 10 (n + 1))\n",
+    "state": "preparing",
+    "target_digest": "cdfe5c4d51ac4ac52cbdf8f68b6853b9ce2559d0f6c8792a50fed5de38a715ad"
+  },
+  "target_id": "proposition"
+}

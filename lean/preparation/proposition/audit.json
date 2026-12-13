@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Weights zero through four remain in the universal equality. The largest input weight sampled by the difference is n plus k, below the minimum weight k plus five for any image part ten when n is at most four.",
+      "clause": "quantified-equality",
+      "conclusion": "The left side is the difference of order k minus one for part ten on the image interval. The right side is part five at n plus part ten at n and at n plus one. Lean asserts the same equality and serves as the positive proposition for a potential proof or disproof.",
+      "definitions": "The displayed symbols refer to total multiplicities over ordinary partitions and elementary symmetric images. The local definitions implement those counts and the forward difference.",
+      "dependencies": "All functions in the equality are local to the frozen file and use Mathlib data types. The proposition requires no injectivity hypothesis and no sibling identity.",
+      "hypotheses": "Weight zero and degree two are within the stated domain. The target has the degree lower bound only, with nonnegativity of the weight enforced by its type.",
+      "nonvacuity": "The allowed case n equal to five and k equal to two has a right-hand side of one. The image of the weight-seven partition with parts five and two contributes one occurrence of part ten at that instance.",
+      "quantifiers": "The heading gives every integer n at least zero and every integer k at least two. Lean quantifies over both naturals and applies the lower bound on k.",
+      "scope_and_credit": "This is the fifth of six equalities stated by Ballantine, Beck, Merca and Sagan in Conjecture Eighteen. The explicit prime restriction qualifies their sixth equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At weight zero the range permits length zero only and the empty list passes both filters. For positive weight the sum filter excludes the empty list.",
+      "clause": "ordinary-partitions",
+      "conclusion": "The filtered finite set is the ordinary partition set, with one representative per sorted list. The additional length filter in the image definition realizes the source restricted partition set.",
+      "definitions": "A partition is a weakly decreasing list with positive parts adding to its weight. Each positive part and the length are at most the weight. The interval and range used by Lean enumerate all such lists.",
+      "dependencies": "The enumeration uses Mathlib finite intervals, finite-set unions and images, and list sums and pairwise order. The definition requires only the weight.",
+      "hypotheses": "Positivity comes from the closed part interval starting at one. Exact weight and weak decrease are imposed by the sum and pairwise filters.",
+      "nonvacuity": "At weight five the one-part list containing five and the five-part list of ones both survive the filters as distinct partitions.",
+      "quantifiers": "For any natural weight the finite enumeration covers every admissible length and every positive part within the weight bound.",
+      "scope_and_credit": "This is the ordinary integer partition definition from Section One of the cited authors’ paper. The source gives the length restriction separately for the map domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero in the recursion contributes the single empty-choice product one. The top-level degree begins at two, and a weight too small to support that degree gives an empty image.",
+      "clause": "image-products-and-set",
+      "conclusion": "The Lean image contains each output partition once for its input weight. A multiset represents the same output as sorting its products, and counts products of equal value with their full multiplicity.",
+      "definitions": "The recursion divides the choices according to whether they include the first position. Multiset addition retains repetitions, and the outer finite-set image identifies equal multisets as equal output partitions.",
+      "dependencies": "The local partition enumerator gives admissible inputs. The two recursive terms use multiset mapping and addition, and the finite-set image supplies deduplication.",
+      "hypotheses": "The degree is at most the input list length before an image is admitted. Positive input parts ensure that each product is a valid partition part.",
+      "nonvacuity": "The source example with parts three, two, one and one yields repeated products at degree two. The two threes are both retained by multiset addition.",
+      "quantifiers": "At each degree and input weight, the map runs over the partitions whose lengths reach the degree and takes products over every choice of that many positions.",
+      "scope_and_credit": "Section One credits the elementary symmetric partition map to Ballantine, Beck and Merca. The four listed authors explicitly use its fixed-weight set image in the cited paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty image has sum zero. The empty partition has count zero for both part sizes. Ordinary multiplicities vanish whenever the partition weight is smaller than the part size.",
+      "clause": "part-multiplicity",
+      "conclusion": "The two local multiplicity functions yield exactly the summed counts specified by the source at a fixed weight. Casting their natural sums to integers preserves the counts.",
+      "definitions": "The ordinary partition count sums the occurrences in lists and the image count sums occurrences in multisets. Each finite sum runs over the distinct partitions in its corresponding set.",
+      "dependencies": "Mathlib provides the list and multiset occurrence counts, the finite-set sums and the natural-to-integer conversion used in the definitions.",
+      "hypotheses": "The finite sets are provided by the weight-specific partition and image definitions. Positivity of the relevant part sizes follows from the two constants in the theorem.",
+      "nonvacuity": "The ordinary partition consisting of a single part five has count one for that part size. Repeated occurrences in an image multiset are also counted separately.",
+      "quantifiers": "The source defines occurrence counts for positive part sizes and extends the count over finite collections. This target uses only the positive sizes five and ten.",
+      "scope_and_credit": "Section One of the fixed paper defines the total occurrence count over finite sets. The interval construction preserves the input-weight tags when adding whole-set totals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At lower endpoint zero the interval includes both zero and one. An image appearing at both weights contributes through each of the two separate addends.",
+      "clause": "inclusive-intervals",
+      "conclusion": "The left-side sequence adds exactly the two image counts at weight and weight plus one. The right side adds the two ordinary part-ten counts and uses the single lower weight for part five.",
+      "definitions": "Each paper interval is a disjoint union indexed by input weight. The sum for that union is the count at the lower endpoint plus the count at the upper endpoint.",
+      "dependencies": "The target uses sums of local per-weight multiplicities to implement the additivity of counts over the tagged union. The sums preserve both endpoint contributions.",
+      "hypotheses": "Both endpoints are valid partition weights, and n is strictly below n plus one for every natural n. The target requires no further interval assumption.",
+      "nonvacuity": "The interval from nine to ten includes the ordinary partition with one part ten, so the second endpoint is relevant to the definition even when the lower endpoint has no part ten.",
+      "quantifiers": "The definitions apply at any nonnegative lower endpoint and the next larger endpoint, with one fixed degree in both image contributions.",
+      "scope_and_credit": "Section Five defines the interval notation. The fifth identity specializes it to two adjacent weights, while the fourth identity uses three weights in its own interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree two gives the first forward difference, with largest sampled input weight n plus two. In general the two-point interval extends the greatest sampled lower endpoint by one.",
+      "clause": "forward-difference",
+      "conclusion": "Applying the recursion at order k minus one to the entire interval-multiplicity sequence gives the stated left-hand side. Each step shifts the input weight and holds the degree fixed.",
+      "definitions": "Section Two gives next-value minus current-value. Lean uses the identity at order zero and the difference of the two preceding-order values at successive indices.",
+      "dependencies": "The definition recurses on the natural order and uses integer subtraction to model signed forward differences. It requires a sequence of integer values.",
+      "hypotheses": "The conjecture starts at weight zero. As the operator only shifts forward, every recursive index stays natural and the degree lower bound makes k minus one positive.",
+      "nonvacuity": "At n equal to five and k equal to two the shift reaches weight seven, the smallest weight able to supply a degree-two product ten, so the two sequence values differ.",
+      "quantifiers": "For each fixed degree at least two there is a sequence indexed by nonnegative lower endpoints. The difference order is determined by that fixed degree.",
+      "scope_and_credit": "The paper introduces the forward-difference sign in Section Two and applies it in Section Five to the conjecture beginning at zero. The degree selects the sequence and order in the fifth equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5c96225851ab50c311fad59c27287c28c6a907a940437320519df430b767184e",
+  "repository": "lean4human/L4H-20261213-093908-BD99-ForwardDifferencesOfPartTenInSymmetricPartitionImages",
+  "reviewer_operation": "site-review-a2T-SIcM2tGOLBEfOw3LFd631FhEA44SIt7Fp7fyThI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived heading of Conjecture Eighteen gives the common domain and the fifth row gives a self-contained equality in that domain. The audit covers both sides of the row, the source definitions of partitions and images, occurrence sums, inclusive disjoint intervals, and forward differences in the lower endpoint. The frozen target includes the full weight domain starting at zero. The same heading’s other rows have their own conclusions, and its final qualification explicitly applies to the last row.",
+  "source_digest": "85d4852dceea7f169fe523e48cbcb1eb8c7aa4760d28c633d49d5a32b5b48c42",
+  "target_id": "proposition"
+}
